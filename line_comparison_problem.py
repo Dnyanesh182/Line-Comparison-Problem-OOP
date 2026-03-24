@@ -1,3 +1,6 @@
+import math
+
+
 class Point:
     def __init__(self, x: float, y: float) -> None:
         self.x = x
@@ -12,8 +15,18 @@ class Line:
         self.start_point = start_point
         self.end_point = end_point
 
+    def calculate_length(self) -> float:
+        return math.sqrt(
+            (self.end_point.x - self.start_point.x) ** 2 +
+            (self.end_point.y - self.start_point.y) ** 2
+        )
+
     def display(self) -> str:
-        return f"Line(start={self.start_point.display()}, end={self.end_point.display()})"
+        return (
+            f"Line(start={self.start_point.display()}, "
+            f"end={self.end_point.display()}, "
+            f"length={self.calculate_length():.2f})"
+        )
 
 
 def main() -> None:
