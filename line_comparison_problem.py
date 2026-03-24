@@ -3,25 +3,37 @@ import math
 
 class Point:
     def __init__(self, x: float, y: float) -> None:
-        self.x = x
-        self.y = y
+        self.__x = x
+        self.__y = y
+
+    def get_x(self) -> float:
+        return self.__x
+
+    def get_y(self) -> float:
+        return self.__y
 
     def display(self) -> str:
-        return f"Point(x={self.x}, y={self.y})"
+        return f"Point(x={self.__x}, y={self.__y})"
 
 
 class Line:
     line_count = 0
 
     def __init__(self, start_point: Point, end_point: Point) -> None:
-        self.start_point = start_point
-        self.end_point = end_point
+        self.__start_point = start_point
+        self.__end_point = end_point
         Line.line_count += 1
+
+    def get_start_point(self) -> Point:
+        return self.__start_point
+
+    def get_end_point(self) -> Point:
+        return self.__end_point
 
     def calculate_length(self) -> float:
         return math.sqrt(
-            (self.end_point.x - self.start_point.x) ** 2
-            + (self.end_point.y - self.start_point.y) ** 2
+            (self.__end_point.get_x() - self.__start_point.get_x()) ** 2
+            + (self.__end_point.get_y() - self.__start_point.get_y()) ** 2
         )
 
     def compare_length(self, other_line: "Line") -> str:
@@ -36,8 +48,8 @@ class Line:
 
     def display(self) -> str:
         return (
-            f"Line(start={self.start_point.display()}, "
-            f"end={self.end_point.display()}, "
+            f"Line(start={self.__start_point.display()}, "
+            f"end={self.__end_point.display()}, "
             f"length={self.calculate_length():.2f})"
         )
 
