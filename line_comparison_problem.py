@@ -17,12 +17,19 @@ class Line:
 
     def calculate_length(self) -> float:
         return math.sqrt(
-            (self.end_point.x - self.start_point.x) ** 2 +
-            (self.end_point.y - self.start_point.y) ** 2
+            (self.end_point.x - self.start_point.x) ** 2
+            + (self.end_point.y - self.start_point.y) ** 2
         )
 
-    def is_equal(self, other_line: "Line") -> bool:
-        return self.calculate_length() == other_line.calculate_length()
+    def compare_length(self, other_line: "Line") -> str:
+        current_length = self.calculate_length()
+        other_length = other_line.calculate_length()
+
+        if current_length > other_length:
+            return "Line 1 is greater than Line 2"
+        if current_length < other_length:
+            return "Line 1 is less than Line 2"
+        return "Line 1 is equal to Line 2"
 
     def display(self) -> str:
         return (
@@ -33,12 +40,12 @@ class Line:
 
 
 def main() -> None:
-    line1 = Line(Point(1, 2), Point(4, 6))
+    line1 = Line(Point(1, 2), Point(7, 8))
     line2 = Line(Point(0, 0), Point(3, 4))
 
     print(line1.display())
     print(line2.display())
-    print(f"Are both lines equal? {line1.is_equal(line2)}")
+    print(line1.compare_length(line2))
 
 
 if __name__ == "__main__":
