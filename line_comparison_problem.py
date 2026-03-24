@@ -21,6 +21,9 @@ class Line:
             (self.end_point.y - self.start_point.y) ** 2
         )
 
+    def is_equal(self, other_line: "Line") -> bool:
+        return self.calculate_length() == other_line.calculate_length()
+
     def display(self) -> str:
         return (
             f"Line(start={self.start_point.display()}, "
@@ -30,11 +33,12 @@ class Line:
 
 
 def main() -> None:
-    point1 = Point(1, 2)
-    point2 = Point(4, 6)
+    line1 = Line(Point(1, 2), Point(4, 6))
+    line2 = Line(Point(0, 0), Point(3, 4))
 
-    line1 = Line(point1, point2)
     print(line1.display())
+    print(line2.display())
+    print(f"Are both lines equal? {line1.is_equal(line2)}")
 
 
 if __name__ == "__main__":
