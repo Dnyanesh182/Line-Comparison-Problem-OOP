@@ -1,4 +1,10 @@
 import math
+from pydantic import BaseModel
+
+
+class PointModel(BaseModel):
+    x: float
+    y: float
 
 
 class Shape:
@@ -8,8 +14,9 @@ class Shape:
 
 class Point:
     def __init__(self, x: float, y: float) -> None:
-        self.__x = x
-        self.__y = y
+        validated_point = PointModel(x=x, y=y)
+        self.__x: float = validated_point.x
+        self.__y: float = validated_point.y
 
     def get_x(self) -> float:
         return self.__x
@@ -22,11 +29,11 @@ class Point:
 
 
 class Line(Shape):
-    line_count = 0
+    line_count: int = 0
 
     def __init__(self, start_point: Point, end_point: Point) -> None:
-        self.__start_point = start_point
-        self.__end_point = end_point
+        self.__start_point: Point = start_point
+        self.__end_point: Point = end_point
         Line.line_count += 1
 
     def get_start_point(self) -> Point:
@@ -42,8 +49,8 @@ class Line(Shape):
         )
 
     def compare_length(self, other_line: "Line") -> str:
-        current_length = self.calculate_length()
-        other_length = other_line.calculate_length()
+        current_length: float = self.calculate_length()
+        other_length: float = other_line.calculate_length()
 
         if current_length > other_length:
             return "Line 1 is greater than Line 2"
@@ -65,8 +72,8 @@ class Line(Shape):
 
 
 def main() -> None:
-    line1 = Line(Point(1, 2), Point(7, 8))
-    line2 = Line(Point(0, 0), Point(3, 4))
+    line1: Line = Line(Point(1, 2), Point(7, 8))
+    line2: Line = Line(Point(0, 0), Point(3, 4))
 
     print(line1.display())
     print(line2.display())
