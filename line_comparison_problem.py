@@ -1,6 +1,11 @@
 import math
 
 
+class Shape:
+    def display_type(self) -> str:
+        return f"Shape type: {self.__class__.__name__}"
+
+
 class Point:
     def __init__(self, x: float, y: float) -> None:
         self.__x = x
@@ -16,7 +21,7 @@ class Point:
         return f"Point(x={self.__x}, y={self.__y})"
 
 
-class Line:
+class Line(Shape):
     line_count = 0
 
     def __init__(self, start_point: Point, end_point: Point) -> None:
@@ -48,9 +53,10 @@ class Line:
 
     def display(self) -> str:
         return (
-            f"Line(start={self.__start_point.display()}, "
+            f"{self.display_type()}, "
+            f"start={self.__start_point.display()}, "
             f"end={self.__end_point.display()}, "
-            f"length={self.calculate_length():.2f})"
+            f"length={self.calculate_length():.2f}"
         )
 
     @classmethod
