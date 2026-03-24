@@ -7,9 +7,21 @@ class Point:
         return f"Point(x={self.x}, y={self.y})"
 
 
+class Line:
+    def __init__(self, start_point: Point, end_point: Point) -> None:
+        self.start_point = start_point
+        self.end_point = end_point
+
+    def display(self) -> str:
+        return f"Line(start={self.start_point.display()}, end={self.end_point.display()})"
+
+
 def main() -> None:
-    point1 = Point(3, 4)
-    print(point1.display())
+    point1 = Point(1, 2)
+    point2 = Point(4, 6)
+
+    line1 = Line(point1, point2)
+    print(line1.display())
 
 
 if __name__ == "__main__":
