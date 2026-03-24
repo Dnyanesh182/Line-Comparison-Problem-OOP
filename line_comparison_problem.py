@@ -11,9 +11,12 @@ class Point:
 
 
 class Line:
+    line_count = 0
+
     def __init__(self, start_point: Point, end_point: Point) -> None:
         self.start_point = start_point
         self.end_point = end_point
+        Line.line_count += 1
 
     def calculate_length(self) -> float:
         return math.sqrt(
@@ -38,6 +41,10 @@ class Line:
             f"length={self.calculate_length():.2f})"
         )
 
+    @classmethod
+    def get_line_count(cls) -> int:
+        return cls.line_count
+
 
 def main() -> None:
     line1 = Line(Point(1, 2), Point(7, 8))
@@ -46,6 +53,7 @@ def main() -> None:
     print(line1.display())
     print(line2.display())
     print(line1.compare_length(line2))
+    print(f"Total lines created: {Line.get_line_count()}")
 
 
 if __name__ == "__main__":
